@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Misty ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffb199,#ffd1dc);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:650px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 8px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.message{
+    line-height:1.8;
+    font-size:1.1rem;
+    margin-bottom:25px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:14px 30px;
+    border-radius:50px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.yes{
+    background:#ff3366;
+    color:white;
+}
+
+.yes:hover{
+    transform:scale(1.1);
+}
+
+.no{
+    background:white;
+    color:#ff3366;
+    position:relative;
+}
+
+#result{
+    margin-top:20px;
+    font-size:1.3rem;
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Optional Music -->
+<audio autoplay loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<h1>🌻 Can We Start Again From The Beginning? 🌻</h1>
+
+<div class="message">
+    Misty 🐣, Maza Jiv 🌍 ❤️<br><br>
+
+    Sometimes life takes us through unexpected turns,
+    but my heart always finds its way back to you. ✨<br><br>
+
+    Can we start again from the beginning? 🌻<br><br>
+
+    Let's create new memories, laugh together,
+    support each other and love each other even more than before. ❤️<br><br>
+
+    <b>Will You Be Mine Forever? ❤️🙃</b><br><br>
+
+    — Pratik ❤️
+</div>
+
+<div class="buttons">
+    <button class="yes" onclick="yesClicked()">YES ❤️</button>
+    <button class="no" id="noBtn">NO 🙈</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function yesClicked(){
+    document.getElementById("result").innerHTML =
+    "Yayyy! ❤️🌻 Forever Starts Again... 🥹💍";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,350);
+
+</script>
+
+</body>
+</html>
